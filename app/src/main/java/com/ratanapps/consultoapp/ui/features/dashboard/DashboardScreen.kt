@@ -13,25 +13,32 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.ratanapps.consultoapp.ui.features.dashboard.component.DashboardBannerSlider
+import com.ratanapps.consultoapp.ui.features.dashboard.component.DashboardCategoryList
 import com.ratanapps.consultoapp.ui.features.dashboard.component.DashboardSearchBar
 import com.ratanapps.consultoapp.ui.features.dashboard.component.DashboardTopBar
 
 @Composable
 fun DashboardScreen(modifier: Modifier = Modifier) {
 
+    val categoryList = listOf<String>(
+        "Dentist", "Therapist", "Surgeons", "Dermatologist", "Gyancologist", "Oncologist", "Pathologist","Pshychologist"
+    )
+
     Scaffold(modifier = modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 7.dp),topBar = {
         DashboardTopBar(modifier)
     }) { innerPadding ->
 
         Column(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(15.dp))
             DashboardSearchBar()
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(15.dp))
 
             DashboardBannerSlider()
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(15.dp))
+
+            DashboardCategoryList(modifier = modifier, categoryList)
 
 
         }
