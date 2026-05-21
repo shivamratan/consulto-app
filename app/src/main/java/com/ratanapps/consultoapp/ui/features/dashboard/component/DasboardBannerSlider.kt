@@ -18,6 +18,7 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -25,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ratanapps.consultoapp.R
@@ -35,19 +37,19 @@ fun DashboardBannerSlider() {
         { DashboardBannerItem(
             title = "Medical Center 1",
             description = "Yorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis.",
-            color = Color.Red
+            color = Color(0xFF6650A4)
          )
         },
         { DashboardBannerItem(
             title = "Medical Center 2",
             description = "Yorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis.",
-            color = Color.Green
+            color = Color(0xFF7D5260)
           )
         },
         { DashboardBannerItem(
             title = "Medical Center 3",
             description =  "Yorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis."
-            , color = Color.Blue
+            , color = Color(0xFF00695C)
           )
         }
     )
@@ -92,12 +94,12 @@ fun BannerCircularIndicator(bannerSize: Int, pagerState: PagerState) {
 
 @Composable
 fun DashboardBannerItem(title: String, description: String, color: Color) {
-    Box(modifier = Modifier.fillMaxSize().padding(10.dp).background(color)) {
+    Box(modifier = Modifier.fillMaxSize().padding(5.dp).clip(RoundedCornerShape(15.dp)).background(color)) {
         Row() {
-            Column(modifier = Modifier.fillMaxWidth(0.6f).padding(5.dp)) {
-                Text(text = title, fontSize = 15.sp)
+            Column(modifier = Modifier.fillMaxWidth(0.6f).padding(10.dp)) {
+                Text(text = title, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Color.White)
                 Spacer(modifier = Modifier.height(10.dp))
-                Text( text = description, fontSize = 12.sp)
+                Text( text = description, fontSize = 12.sp, color = Color.White)
             }
 
             Spacer(modifier = Modifier.width(35.dp))
