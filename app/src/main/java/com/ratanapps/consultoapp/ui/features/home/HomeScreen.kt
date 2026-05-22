@@ -15,6 +15,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -24,6 +25,8 @@ import com.ratanapps.consultoapp.ui.features.booking.BookingScreen
 import com.ratanapps.consultoapp.ui.features.chat.ChatScreen
 import com.ratanapps.consultoapp.ui.features.common.ConsultoAlertDialog
 import com.ratanapps.consultoapp.ui.features.dashboard.DashboardScreen
+import com.ratanapps.consultoapp.ui.features.doctorlist.DoctorListScreen
+import com.ratanapps.consultoapp.ui.features.doctorlist.viewmodel.DoctorListViewModel
 import com.ratanapps.consultoapp.ui.features.home.component.HomeBottomBar
 import com.ratanapps.consultoapp.ui.features.home.component.HomeFab
 import com.ratanapps.consultoapp.ui.features.home.component.HomeNavDrawerSheet
@@ -82,7 +85,9 @@ fun HomeScreen(modifier: Modifier = Modifier, activityViewModel: HomeViewModel, 
                     modifier = Modifier.padding(paddingValues)
                 ) {
                     composable(HomeRoute.DASHBOARD) {
-                        DashboardScreen()
+                        DashboardScreen(modifier = modifier, onSeeAllClicked = {
+                            bottomBarNavController.navigate(HomeRoute.DOCTOR_LIST)
+                        })
                     }
                     composable(HomeRoute.BOOKING) {
                         BookingScreen()
@@ -92,6 +97,12 @@ fun HomeScreen(modifier: Modifier = Modifier, activityViewModel: HomeViewModel, 
                     }
                     composable(HomeRoute.PROFILE) {
                         ProfileScreen()
+                    }
+                    composable(HomeRoute.DOCTOR_LIST) {
+                        val doctorListViewModel: DoctorListViewModel = hiltViewModel()
+                        DoctorListScreen(modifier = modifier, viewModel = doctorListViewModel ) {
+                            AppUtils.showShortToast(context, "Clicked")
+                        }
                     }
                 }
 

@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.room.Room
 import com.ratanapps.consultoapp.R
 import com.ratanapps.consultoapp.data.local.db.ConsultoDb
-import com.ratanapps.consultoapp.data.remote.AuthApiService
+import com.ratanapps.consultoapp.data.remote.ApiService
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -33,15 +33,15 @@ object AppModule {
     @Singleton
     fun provideRetrofitClient(): Retrofit {
         return Retrofit.Builder()
-            .baseUrl("https://api.example.com/") // Replace with actual base URL
+            .baseUrl("https://shivamratan.github.io/papp-api/consultoapp/") // Replace with actual base URL
             .addConverterFactory(GsonConverterFactory.create())
             .build()
     }
 
     @Provides
     @Singleton
-    fun provideAuthApiService(retrofit: Retrofit): AuthApiService {
-        return retrofit.create(AuthApiService::class.java)
+    fun provideApiService(retrofit: Retrofit): ApiService {
+        return retrofit.create(ApiService::class.java)
     }
 
     // Generic helper (though Hilt typically uses specific provides)
