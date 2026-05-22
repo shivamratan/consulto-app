@@ -1,8 +1,10 @@
 package com.ratanapps.consultoapp.ui.features.doctorlist
 
 import android.content.Context
+import android.util.Log
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -40,6 +42,11 @@ fun DoctorListScreen(
                 onDoctorClick = onDoctorClick
             )
         }
+    }
+
+    SideEffect {
+        viewModel.recompositionCount += 1
+        Log.d("DoctorListScreen", "DoctorList Screen Recomposition ${viewModel.recompositionCount}")
     }
 }
 

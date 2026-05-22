@@ -17,6 +17,8 @@ class DoctorListViewModel @Inject constructor(val doctorListUseCase: DoctorListU
     private val _doctorListUIState = MutableStateFlow<DoctorListUIState>(DoctorListUIState())
     val doctorListUIState: StateFlow<DoctorListUIState> = _doctorListUIState
 
+    var recompositionCount = 0
+
     init {
         getDoctorList()
     }
