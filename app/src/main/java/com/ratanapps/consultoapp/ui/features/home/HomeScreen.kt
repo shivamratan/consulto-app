@@ -2,35 +2,32 @@ package com.ratanapps.consultoapp.ui.features.home
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.DrawerValue
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.ratanapps.consultoapp.ui.HomeViewModel
-import com.ratanapps.consultoapp.ui.features.booking.BookingScreen
+import com.ratanapps.consultoapp.ui.features.booking.BookingListScreen
+import com.ratanapps.consultoapp.ui.features.booking.viewmodel.BookingListViewModel
 import com.ratanapps.consultoapp.ui.features.chat.ChatScreen
 import com.ratanapps.consultoapp.ui.features.common.ConsultoAlertDialog
 import com.ratanapps.consultoapp.ui.features.dashboard.DashboardScreen
+import com.ratanapps.consultoapp.ui.features.doctorlist.DoctorListScreen
+import com.ratanapps.consultoapp.ui.features.doctorlist.viewmodel.DoctorListViewModel
 import com.ratanapps.consultoapp.ui.features.home.component.HomeBottomBar
 import com.ratanapps.consultoapp.ui.features.home.component.HomeFab
 import com.ratanapps.consultoapp.ui.features.home.component.HomeNavDrawerSheet
 import com.ratanapps.consultoapp.ui.features.home.component.HomeTopAppBar
 import com.ratanapps.consultoapp.ui.features.home.navigation.HomeRoute
 import com.ratanapps.consultoapp.ui.features.profile.ProfileScreen
-import com.ratanapps.consultoapp.ui.utils.ComposeUtils
 import com.ratanapps.consultoapp.utils.AppUtils
 import kotlinx.coroutines.launch
 
@@ -82,16 +79,31 @@ fun HomeScreen(modifier: Modifier = Modifier, activityViewModel: HomeViewModel, 
                     modifier = Modifier.padding(paddingValues)
                 ) {
                     composable(HomeRoute.DASHBOARD) {
-                        DashboardScreen()
+                        DashboardScreen(modifier = modifier, onSeeAllClicked = {
+                            bottomBarNavController.navigate(HomeRoute.DOCTOR_LIST)
+                        })
                     }
                     composable(HomeRoute.BOOKING) {
-                        BookingScreen()
+                        val bookingListViewModel: BookingListViewModel = hiltViewModel()
+                        BookingListScreen(
+                            modifier = modifier,
+                            viewModel = bookingListViewModel,
+                            onBookingClick = {
+                                AppUtils.showShortToast(context, "Booking Item Clicked")
+                            }
+                        )
                     }
                     composable(HomeRoute.CHAT) {
                         ChatScreen()
                     }
                     composable(HomeRoute.PROFILE) {
                         ProfileScreen()
+                    }
+                    composable(HomeRoute.DOCTOR_LIST) {
+                        val doctorListViewModel: DoctorListViewModel = hiltViewModel()
+                        DoctorListScreen(modifier = modifier, viewModel = doctorListViewModel ) {
+                            AppUtils.showShortToast(context, "Doctor Item Clicked")
+                        }
                     }
                 }
 

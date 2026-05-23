@@ -19,6 +19,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,7 +32,7 @@ import androidx.compose.ui.unit.sp
 import com.ratanapps.consultoapp.R
 
 @Composable
-fun DashboardDoctorTile(modifier: Modifier = Modifier) {
+fun DashboardDoctorTile(modifier: Modifier = Modifier, onSeeAllClicked: () -> Unit) {
     Box(modifier = modifier.fillMaxWidth()) {
         Column() {
             Row(modifier = modifier.fillMaxWidth(),
@@ -39,7 +40,9 @@ fun DashboardDoctorTile(modifier: Modifier = Modifier) {
                 verticalAlignment = Alignment.CenterVertically) {
 
                 Text(text = "All Doctors", fontSize = 20.sp, color = Color.Black)
-                Text(text = "See All", fontSize = 13.sp, color = Color.Gray)
+                TextButton(onClick = onSeeAllClicked) {
+                    Text(text = "See All", fontSize = 13.sp, color = Color.Blue)
+                }
 
             }
 

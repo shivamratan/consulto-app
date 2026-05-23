@@ -5,4 +5,5 @@ object HomeRoute {
     const val BOOKING = "booking"
     const val CHAT = "chat"
     const val PROFILE = "profile"
+    const val DOCTOR_LIST = "doctor_list"
 }

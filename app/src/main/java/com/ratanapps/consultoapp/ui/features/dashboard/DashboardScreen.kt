@@ -22,7 +22,7 @@ import com.ratanapps.consultoapp.ui.features.dashboard.component.DashboardSearch
 import com.ratanapps.consultoapp.ui.features.dashboard.component.DashboardTopBar
 
 @Composable
-fun DashboardScreen(modifier: Modifier = Modifier) {
+fun DashboardScreen(modifier: Modifier = Modifier, onSeeAllClicked: ()-> Unit) {
 
     val categoryList = listOf<String>(
         "Dentist", "Therapist", "Surgeons", "Dermatologist", "Gyancologist", "Oncologist", "Pathologist","Pshychologist"
@@ -42,7 +42,7 @@ fun DashboardScreen(modifier: Modifier = Modifier) {
             Spacer(modifier = Modifier.height(15.dp))
             DashboardCategoryList(modifier = modifier, categoryList)
             Spacer(modifier = Modifier.height(35.dp))
-            DashboardDoctorTile(modifier = modifier)
+            DashboardDoctorTile(modifier = modifier, onSeeAllClicked = onSeeAllClicked)
         }
     }
 }

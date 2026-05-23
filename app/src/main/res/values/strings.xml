@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">Consulto App</string>
+    <string name="something_went_wrong">Something went wrong</string>
+    <string name="doctor_list_fetched_successfully">Doctor List Fetched Successfully</string>
 </resources>
