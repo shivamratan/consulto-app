@@ -3,7 +3,6 @@ package com.ratanapps.consultoapp.ui.features.doctorlist.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ratanapps.consultoapp.domain.model.Doctor
-import com.ratanapps.consultoapp.domain.repo.AppRepository
 import com.ratanapps.consultoapp.domain.usecase.DoctorListUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
