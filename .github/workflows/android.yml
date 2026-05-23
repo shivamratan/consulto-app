@@ -75,18 +75,18 @@ jobs:
 
       # CD (Continous Deployment)
       - name: Get GitHub Version
-        if: github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         id: version
         run: |
           VERSION=$(grep 'githubVersion' app/build.gradle.kts | awk -F '"' '{print $2}')
           echo "version=$VERSION" >> $GITHUB_OUTPUT
 
       - name: Assemble Release APK
-        if: github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: ./gradlew assembleRelease
 
       - name: Create GitHub Release
-        if: github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.version.outputs.version }}
