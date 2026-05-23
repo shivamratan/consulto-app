@@ -8,6 +8,9 @@ plugins {
     alias(libs.plugins.google.services)
 }
 
+// Github action release version
+val githubVersion = "0.1"
+
 android {
     namespace = "com.ratanapps.consultoapp"
     compileSdk = 36
