@@ -6,6 +6,7 @@ import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -13,11 +14,14 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.ratanapps.consultoapp.ui.HomeViewModel
 import com.ratanapps.consultoapp.ui.features.booking.BookingListScreen
 import com.ratanapps.consultoapp.ui.features.booking.viewmodel.BookingListViewModel
 import com.ratanapps.consultoapp.ui.features.chat.ChatScreen
+import com.ratanapps.consultoapp.ui.features.chat.viewmodel.ChatViewModel
+import com.ratanapps.consultoapp.ui.features.chatdetail.ChatDetailScreen
 import com.ratanapps.consultoapp.ui.features.common.ConsultoAlertDialog
 import com.ratanapps.consultoapp.ui.features.dashboard.DashboardScreen
 import com.ratanapps.consultoapp.ui.features.doctorlist.DoctorListScreen
@@ -39,6 +43,10 @@ fun HomeScreen(modifier: Modifier = Modifier, activityViewModel: HomeViewModel, 
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
 
+    val navBackStackEntry by bottomBarNavController.currentBackStackEntryAsState()
+
+    val currentRoute = navBackStackEntry?.destination?.route
+
     ModalNavigationDrawer(modifier = modifier,
         drawerState = drawerState,
         drawerContent = {
@@ -56,7 +64,7 @@ fun HomeScreen(modifier: Modifier = Modifier, activityViewModel: HomeViewModel, 
             Scaffold(
                 modifier = modifier,
                 bottomBar = { HomeBottomBar(bottomBarNavController) },
-                topBar = { HomeTopAppBar(onHamburgerClick = {
+                topBar = { /*HomeTopAppBar(onHamburgerClick = {
                     scope.launch {
                         drawerState.apply {
                             if (isClosed)
@@ -65,10 +73,12 @@ fun HomeScreen(modifier: Modifier = Modifier, activityViewModel: HomeViewModel, 
                                 close()
                         }
                     }
-                }) },
+                })*/ },
                 floatingActionButton = {
-                    HomeFab() {
-                        AppUtils.showShortToast(context, "Clicked")
+                    if (currentRoute == HomeRoute.DASHBOARD) {
+                        HomeFab() {
+                            AppUtils.showShortToast(context, "Clicked")
+                        }
                     }
                 }
             ) { paddingValues ->
@@ -94,7 +104,20 @@ fun HomeScreen(modifier: Modifier = Modifier, activityViewModel: HomeViewModel, 
                         )
                     }
                     composable(HomeRoute.CHAT) {
-                        ChatScreen()
+                        val chatViewModel: ChatViewModel = hiltViewModel()
+                        ChatScreen(
+                            viewModel = chatViewModel,
+                            onChatClick = { name ->
+                                bottomBarNavController.navigate(HomeRoute.CHAT_DETAIL.replace("{name}", name))
+                            }
+                        )
+                    }
+                    composable(HomeRoute.CHAT_DETAIL) { backStackEntry ->
+                        val name = backStackEntry.arguments?.getString("name") ?: "Dr. Upul"
+                        ChatDetailScreen(
+                            name = name,
+                            onBackClick = { bottomBarNavController.popBackStack() }
+                        )
                     }
                     composable(HomeRoute.PROFILE) {
                         ProfileScreen()
