@@ -100,6 +100,9 @@ fun HomeScreen(modifier: Modifier = Modifier, activityViewModel: HomeViewModel, 
                             viewModel = bookingListViewModel,
                             onBookingClick = {
                                 AppUtils.showShortToast(context, "Booking Item Clicked")
+                            },
+                            onBackClick = {
+                               // bottomBarNavController.popBackStack()
                             }
                         )
                     }
@@ -124,9 +127,16 @@ fun HomeScreen(modifier: Modifier = Modifier, activityViewModel: HomeViewModel, 
                     }
                     composable(HomeRoute.DOCTOR_LIST) {
                         val doctorListViewModel: DoctorListViewModel = hiltViewModel()
-                        DoctorListScreen(modifier = modifier, viewModel = doctorListViewModel ) {
-                            AppUtils.showShortToast(context, "Doctor Item Clicked")
-                        }
+                        DoctorListScreen(
+                            modifier = modifier,
+                            viewModel = doctorListViewModel,
+                            onDoctorClick = {
+                                AppUtils.showShortToast(context, "Doctor Item Clicked")
+                            },
+                            onBackClick = {
+                                bottomBarNavController.popBackStack()
+                            }
+                        )
                     }
                 }
 

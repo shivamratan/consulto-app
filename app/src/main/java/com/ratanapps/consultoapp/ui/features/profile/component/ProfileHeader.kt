@@ -33,7 +33,7 @@ fun ProfileHeader(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(10.dp))
 
         AsyncImage(
             model = imageUrl.ifEmpty { "https://placehold.net/1.png" },
