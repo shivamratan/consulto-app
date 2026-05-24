@@ -63,10 +63,10 @@ fun DoctorListSideEffect(doctorListUIState: DoctorListUIState, context: Context)
 
     LaunchedEffect(doctorListUIState.isSuccess) {
         if (doctorListUIState.isSuccess) {
-            AppUtils.showLongToast(
+            /*AppUtils.showLongToast(
                 context,
                 context.getString(R.string.doctor_list_fetched_successfully)
-            )
+            )*/
         }
     }
 

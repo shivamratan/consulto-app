@@ -71,10 +71,10 @@ fun BookingListSideEffect(bookingListUIState: BookingListUIState, context: Conte
 
     LaunchedEffect(bookingListUIState.isSuccess) {
         if (bookingListUIState.isSuccess) {
-            AppUtils.showLongToast(
+            /*AppUtils.showLongToast(
                 context,
                 context.getString(R.string.doctor_list_fetched_successfully)
-            )
+            )*/
         }
     }
 
