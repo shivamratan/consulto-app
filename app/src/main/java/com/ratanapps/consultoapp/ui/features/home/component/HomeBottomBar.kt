@@ -1,5 +1,6 @@
 package com.ratanapps.consultoapp.ui.features.home.component
 
+import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChatBubbleOutline
 import androidx.compose.material.icons.filled.Home
@@ -11,6 +12,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
@@ -24,7 +26,8 @@ fun HomeBottomBar(bottomBarNavController: NavHostController) {
 
     NavigationBar(
         containerColor = Color.White,
-        tonalElevation = 8.dp
+        tonalElevation = 8.dp,
+        modifier = Modifier.height(100.dp)
     ) {
         NavigationBarItem(
             icon = { Icon(Icons.Default.Home, contentDescription = HomeRoute.DASHBOARD) },

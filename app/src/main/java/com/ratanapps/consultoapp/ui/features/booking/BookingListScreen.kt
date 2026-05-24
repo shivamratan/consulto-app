@@ -4,6 +4,8 @@ import android.content.Context
 import android.util.Log
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -17,6 +19,7 @@ import com.ratanapps.consultoapp.R
 import com.ratanapps.consultoapp.domain.model.Booking
 import com.ratanapps.consultoapp.domain.model.Doctor
 import com.ratanapps.consultoapp.ui.features.booking.component.BookingListContent
+import com.ratanapps.consultoapp.ui.features.booking.component.BookingListTopbar
 import com.ratanapps.consultoapp.ui.features.booking.viewmodel.BookingListUIState
 import com.ratanapps.consultoapp.ui.features.booking.viewmodel.BookingListViewModel
 import com.ratanapps.consultoapp.ui.features.doctorlist.component.DoctorListContent
@@ -30,7 +33,8 @@ import com.ratanapps.consultoapp.utils.AppUtils
 fun BookingListScreen(
     modifier: Modifier = Modifier,
     viewModel: BookingListViewModel,
-    onBookingClick: (Booking) -> Unit
+    onBookingClick: (Booking) -> Unit,
+    onBackClick: () -> Unit = {}
 ) {
 
     val bookingListUIState by viewModel.bookingListUIState.collectAsStateWithLifecycle()
@@ -41,14 +45,20 @@ fun BookingListScreen(
     if (bookingListUIState.isLoading) {
         LoadingOverlay()
     } else {
-        if (bookingListUIState.bookingList.isEmpty()) {
-            EmptyDoctorListContent(modifier = modifier)
-        } else {
-            BookingListContent(
-                modifier = modifier,
-                bookingList = bookingListUIState.bookingList,
-                onBookingClick = onBookingClick
-            )
+        Scaffold(
+            topBar = { BookingListTopbar { onBackClick.invoke() } }
+        ) { innerPadding ->
+            Box(modifier = modifier.padding(innerPadding)) {
+                if (bookingListUIState.bookingList.isEmpty()) {
+                    EmptyDoctorListContent(modifier = modifier)
+                } else {
+                    BookingListContent(
+                        modifier = modifier,
+                        bookingList = bookingListUIState.bookingList,
+                        onBookingClick = onBookingClick
+                    )
+                }
+            }
         }
     }
 
@@ -71,10 +81,10 @@ fun BookingListSideEffect(bookingListUIState: BookingListUIState, context: Conte
 
     LaunchedEffect(bookingListUIState.isSuccess) {
         if (bookingListUIState.isSuccess) {
-            AppUtils.showLongToast(
+            /*AppUtils.showLongToast(
                 context,
                 context.getString(R.string.doctor_list_fetched_successfully)
-            )
+            )*/
         }
     }
 
