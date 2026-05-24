@@ -1,0 +1,49 @@
+name: Android CD
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Create google-services.json
+        run: |
+          echo "${{ secrets.GOOGLE_SERVICES_JSON }}" | base64 --decode > app/google-services.json
+
+      - name: Grant Execute Permission
+        run: chmod +x gradlew
+
+      # Get Version From Gradle
+      - name: Get GitHub Version
+        id: version
+        run: |
+          VERSION=$(grep 'githubVersion' app/build.gradle.kts | awk -F '"' '{print $2}')
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+
+      # Build Release APK
+      - name: Assemble Release APK
+        run: ./gradlew assembleRelease
+
+      # Create GitHub Release
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.version.outputs.version }}.${{ github.run_number }}
+          name: Release v${{ steps.version.outputs.version }}.${{ github.run_number }}
+          files: app/build/outputs/apk/release/app-release-unsigned.apk
