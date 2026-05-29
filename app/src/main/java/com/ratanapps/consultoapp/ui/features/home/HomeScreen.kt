@@ -31,6 +31,8 @@ import com.ratanapps.consultoapp.ui.features.home.component.HomeFab
 import com.ratanapps.consultoapp.ui.features.home.component.HomeNavDrawerSheet
 import com.ratanapps.consultoapp.ui.features.home.component.HomeTopAppBar
 import com.ratanapps.consultoapp.ui.features.home.navigation.HomeRoute
+import com.ratanapps.consultoapp.ui.features.notification.NotificationScreen
+import com.ratanapps.consultoapp.ui.features.notification.viewmodel.NotificationViewModel
 import com.ratanapps.consultoapp.ui.features.profile.ProfileScreen
 import com.ratanapps.consultoapp.utils.AppUtils
 import kotlinx.coroutines.launch
@@ -89,9 +91,15 @@ fun HomeScreen(modifier: Modifier = Modifier, activityViewModel: HomeViewModel, 
                     modifier = Modifier.padding(paddingValues)
                 ) {
                     composable(HomeRoute.DASHBOARD) {
-                        DashboardScreen(modifier = modifier, onSeeAllClicked = {
-                            bottomBarNavController.navigate(HomeRoute.DOCTOR_LIST)
-                        })
+                        DashboardScreen(
+                            modifier = modifier,
+                            onSeeAllClicked = {
+                                bottomBarNavController.navigate(HomeRoute.DOCTOR_LIST)
+                            },
+                            onNotificationClicked = {
+                                bottomBarNavController.navigate(HomeRoute.NOTIFICATION_LIST)
+                            }
+                        )
                     }
                     composable(HomeRoute.BOOKING) {
                         val bookingListViewModel: BookingListViewModel = hiltViewModel()
@@ -132,6 +140,18 @@ fun HomeScreen(modifier: Modifier = Modifier, activityViewModel: HomeViewModel, 
                             viewModel = doctorListViewModel,
                             onDoctorClick = {
                                 AppUtils.showShortToast(context, "Doctor Item Clicked")
+                            },
+                            onBackClick = {
+                                bottomBarNavController.popBackStack()
+                            }
+                        )
+                    }
+                    composable(HomeRoute.NOTIFICATION_LIST) {
+                        val notificationViewModel: NotificationViewModel = hiltViewModel()
+                        NotificationScreen(
+                            viewModel = notificationViewModel,
+                            onNotificationItemClicked = { text ->
+                                AppUtils.showShortToast(context, "$text Item Clicked")
                             },
                             onBackClick = {
                                 bottomBarNavController.popBackStack()
