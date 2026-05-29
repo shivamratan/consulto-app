@@ -22,14 +22,23 @@ import com.ratanapps.consultoapp.ui.features.dashboard.component.DashboardSearch
 import com.ratanapps.consultoapp.ui.features.dashboard.component.DashboardTopBar
 
 @Composable
-fun DashboardScreen(modifier: Modifier = Modifier, onSeeAllClicked: ()-> Unit) {
+fun DashboardScreen(
+    modifier: Modifier = Modifier,
+    onSeeAllClicked: ()-> Unit,
+    onNotificationClicked: ()->Unit
+) {
 
     val categoryList = listOf<String>(
         "Dentist", "Therapist", "Surgeons", "Dermatologist", "Gyancologist", "Oncologist", "Pathologist","Pshychologist"
     )
 
     Scaffold(modifier = modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 7.dp),topBar = {
-        DashboardTopBar(modifier)
+        DashboardTopBar(
+            modifier,
+            onNotificationClick = {
+                onNotificationClicked.invoke()
+            }
+        )
     }) { innerPadding ->
 
         Column(modifier = Modifier.fillMaxSize().padding(innerPadding).verticalScroll(

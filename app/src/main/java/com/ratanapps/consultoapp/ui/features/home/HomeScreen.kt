@@ -91,9 +91,15 @@ fun HomeScreen(modifier: Modifier = Modifier, activityViewModel: HomeViewModel, 
                     modifier = Modifier.padding(paddingValues)
                 ) {
                     composable(HomeRoute.DASHBOARD) {
-                        DashboardScreen(modifier = modifier, onSeeAllClicked = {
-                            bottomBarNavController.navigate(HomeRoute.DOCTOR_LIST)
-                        })
+                        DashboardScreen(
+                            modifier = modifier,
+                            onSeeAllClicked = {
+                                bottomBarNavController.navigate(HomeRoute.DOCTOR_LIST)
+                            },
+                            onNotificationClicked = {
+                                bottomBarNavController.navigate(HomeRoute.NOTIFICATION_LIST)
+                            }
+                        )
                     }
                     composable(HomeRoute.BOOKING) {
                         val bookingListViewModel: BookingListViewModel = hiltViewModel()

@@ -30,7 +30,10 @@ import com.ratanapps.consultoapp.R
 
 
 @Composable
-fun DashboardTopBar(modifier: Modifier) {
+fun DashboardTopBar(
+    modifier: Modifier,
+    onNotificationClick: () -> Unit = {}
+) {
     Row(modifier = modifier.fillMaxWidth().padding(vertical = 15.dp)) {
         Image(
             painter = painterResource(R.drawable.profile_avatar),
@@ -50,7 +53,7 @@ fun DashboardTopBar(modifier: Modifier) {
         Column(modifier = modifier.fillMaxWidth()) {
             IconButton(modifier = Modifier.align(Alignment.End),
                 onClick = {
-
+                    onNotificationClick.invoke()
                 }) {
                 Icon(
                     modifier = Modifier.size(27.dp),

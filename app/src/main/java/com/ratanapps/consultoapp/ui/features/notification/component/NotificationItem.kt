@@ -34,7 +34,7 @@ fun NotificationItem(
     onNotificationItemClicked: (String) -> Unit = {}
 ) {
     Card(
-        modifier = modifier.fillMaxWidth().padding(16.dp),
+        modifier = modifier.fillMaxWidth().padding(5.dp),
         onClick = { onNotificationItemClicked.invoke("${notification?.title ?: ""} clicked") },
         shape = RoundedCornerShape(12.dp),
         elevation = CardDefaults.cardElevation(8.dp),
@@ -46,7 +46,8 @@ fun NotificationItem(
             modifier = modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(12.dp))
-                .background(Color(0xFFF7F9FA)),
+                .background(Color(0xFFF7F9FA))
+                .padding(10.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(
