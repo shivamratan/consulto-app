@@ -9,7 +9,7 @@ plugins {
 }
 
 // Github action release version
-val githubVersion = "0"
+val githubVersion = "1"
 
 android {
     namespace = "com.ratanapps.consultoapp"
