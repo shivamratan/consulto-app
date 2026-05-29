@@ -12,8 +12,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class NotificationViewModel @Inject constructor(val notificationUseCase: NotificationUseCase): ViewModel() {
-    private val _notifications = MutableStateFlow<List<Notification>>(emptyList())
-    val notifications: StateFlow<List<Notification>> = _notifications
+    private val _notificationsUIState = MutableStateFlow<NotificationUIState>(NotificationUIState())
+    val notificationsUIState: StateFlow<NotificationUIState> = _notificationsUIState
 
     init {
         fetchNotifications()
@@ -21,10 +21,33 @@ class NotificationViewModel @Inject constructor(val notificationUseCase: Notific
 
     fun fetchNotifications() {
         viewModelScope.launch {
-            val notificationList = notificationUseCase.invoke()
-
-
+            _notificationsUIState.value = _notificationsUIState.value.copy(
+                isLoading = true
+            )
+            try {
+                val notificationList = notificationUseCase.invoke()
+                _notificationsUIState.value = _notificationsUIState.value.copy(
+                    notifications = notificationList,
+                    isLoading = false,
+                    isSuccess = true
+                )
+            } catch (exception: Exception) {
+                _notificationsUIState.value = _notificationsUIState.value.copy(
+                    isLoading = false,
+                    isSuccess = false,
+                    isFailure = true,
+                    error = exception.message ?: "Something went wrong"
+                )
+            }
         }
     }
 
 }
+
+data class NotificationUIState(
+    val notifications: List<Notification> = emptyList(),
+    val isLoading: Boolean = false,
+    val isSuccess: Boolean = false,
+    val isFailure: Boolean = false,
+    val error: String? = null
+)

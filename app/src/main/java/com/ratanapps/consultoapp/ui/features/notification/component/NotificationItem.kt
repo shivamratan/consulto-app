@@ -1,19 +1,18 @@
 package com.ratanapps.consultoapp.ui.features.notification.component
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.NotificationsNone
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,60 +24,71 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ratanapps.consultoapp.domain.model.Notification
+import com.ratanapps.consultoapp.ui.utils.ComposeUtils.HeightSpacer
+import com.ratanapps.consultoapp.ui.utils.ComposeUtils.WidthSpacer
 
 @Composable
-fun NotificationItem(notification: Notification) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(Color(0xFFF7F9FA))
-            .padding(16.dp),
-        verticalAlignment = Alignment.CenterVertically
+fun NotificationItem(
+    modifier: Modifier = Modifier,
+    notification: Notification? = null,
+    onNotificationItemClicked: (String) -> Unit = {}
+) {
+    Card(
+        modifier = modifier.fillMaxWidth().padding(16.dp),
+        onClick = { onNotificationItemClicked.invoke("${notification?.title ?: ""} clicked") },
+        shape = RoundedCornerShape(12.dp),
+        elevation = CardDefaults.cardElevation(8.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = Color.White
+        )
     ) {
-        Box(
-            modifier = Modifier
-                .size(40.dp)
-                .clip(CircleShape)
-                .background(Color.White),
-            contentAlignment = Alignment.Center
+        Row(
+            modifier = modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(12.dp))
+                .background(Color(0xFFF7F9FA)),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(
-                imageVector = Icons.Default.NotificationsNone,
-                contentDescription = null,
-                tint = Color.Black,
-                modifier = Modifier.size(24.dp)
-            )
-        }
+            Box(
+                modifier = modifier
+                    .size(40.dp)
+                    .clip(CircleShape)
+                    .background(Color.White),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Default.NotificationsNone,
+                    contentDescription = null,
+                    tint = Color.Black,
+                    modifier = Modifier.size(24.dp)
+                )
+            }
 
-        Spacer(modifier = Modifier.width(16.dp))
+            WidthSpacer(16.dp)
 
-        Column(
-            modifier = Modifier.weight(1f)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+            Column(
+                modifier = modifier.weight(1f)
             ) {
                 Text(
-                    text = notification.title,
+                    text = notification?.title ?: "",
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color.Black
                 )
+                HeightSpacer(dpSpace = 8.dp)
                 Text(
-                    text = "15 Min", // Hardcoded as per image or you can format notification.timestamp
+                    text = notification?.message ?: "",
                     fontSize = 14.sp,
-                    color = Color.Black
+                    color = Color.Gray,
+                    maxLines = 2
+                )
+                HeightSpacer(dpSpace = 8.dp)
+                Text(
+                    text = notification?.timestamp ?: "", // Hardcoded as per image or you can format notification.timestamp
+                    fontSize = 10.sp,
+                    color = Color.LightGray
                 )
             }
-            Text(
-                text = notification.message,
-                fontSize = 14.sp,
-                color = Color.Gray,
-                maxLines = 2
-            )
         }
     }
 }
