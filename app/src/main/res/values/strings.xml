@@ -3,4 +3,6 @@
     <string name="something_went_wrong">Something went wrong</string>
     <string name="doctor_list_fetched_successfully">Doctor List Fetched Successfully</string>
     <string name="notification_title">Notification</string>
+
+    <string name="default_notification_channel_id" translatable="false">fcm_default_channel</string>
 </resources>
