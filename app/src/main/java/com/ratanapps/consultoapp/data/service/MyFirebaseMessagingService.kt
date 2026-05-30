@@ -23,6 +23,10 @@ class MyFirebaseMessagingService: FirebaseMessagingService() {
             Log.d("CONSULTO_APP", "Message Notification Body: ${it.body}")
             sendNotification(it.body ?: "")
         }
+
+        message.data?.let {
+            Log.d("CONSULTO_APP", "Message Data: ${it.toString()}")
+        }
     }
 
     override fun onNewToken(token: String) {
