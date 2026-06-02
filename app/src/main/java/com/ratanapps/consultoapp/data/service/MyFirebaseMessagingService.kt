@@ -13,20 +13,29 @@ import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import com.ratanapps.consultoapp.R
 import com.ratanapps.consultoapp.ui.activity.HomeActivity
+import com.ratanapps.consultoapp.utils.FCMConstant
 
 class MyFirebaseMessagingService: FirebaseMessagingService() {
 
     override fun onMessageReceived(message: RemoteMessage) {
         super.onMessageReceived(message)
+        var notifMessage: String = "Consulto Notification"
+        var notifRedirection: String? = null
+
 
         message.notification?.let {
             Log.d("CONSULTO_APP", "Message Notification Body: ${it.body}")
-            sendNotification(it.body ?: "")
+            notifMessage = it.body ?: ""
         }
 
         message.data?.let {
             Log.d("CONSULTO_APP", "Message Data: ${it.toString()}")
+            if (it.contains("navigation")) {
+                notifRedirection = it["navigation"]
+            }
         }
+
+        sendNotification(messageBody = notifMessage, redirection = notifRedirection)
     }
 
     override fun onNewToken(token: String) {
@@ -34,9 +43,14 @@ class MyFirebaseMessagingService: FirebaseMessagingService() {
         Log.e("CONSULTO_APP","New FCM Token Generated $token")
     }
 
-    private fun sendNotification(messageBody: String) {
+    private fun sendNotification(messageBody: String, redirection: String? = null) {
         val requestCode = 0
         val intent = Intent(this, HomeActivity::class.java)
+        if (redirection != null) {
+            intent.putExtra(FCMConstant.FCM_NOTIFICATION_REDIRECTION_KEY, redirection)
+        }
+        intent.putExtra(FCMConstant.FCM_SOURCE_NAV_KEY,FCMConstant.FCM_SOURCE_NAV_VALUE)
+
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
         val pendingIntent = PendingIntent.getActivity(
             this,

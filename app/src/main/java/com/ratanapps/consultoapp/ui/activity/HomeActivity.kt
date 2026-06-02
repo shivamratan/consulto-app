@@ -22,6 +22,7 @@ import com.ratanapps.consultoapp.ui.HomeViewModel
 import com.ratanapps.consultoapp.ui.navigation.NavGraph
 import com.ratanapps.consultoapp.ui.theme.ConsultoAppTheme
 import com.ratanapps.consultoapp.utils.AppUtils
+import com.ratanapps.consultoapp.utils.FCMConstant
 import dagger.hilt.android.AndroidEntryPoint
 
 
@@ -60,6 +61,16 @@ class HomeActivity : ComponentActivity() {
             Log.d("HomeActivity", "Firebase Token: $token")
         }
 
+        val redirectionSource = intent.getStringExtra(FCMConstant.FCM_SOURCE_NAV_KEY) ?: ""
+        var redirectionValue: String? = null
+        if (redirectionSource.equals(FCMConstant.FCM_SOURCE_NAV_VALUE)) {
+            redirectionValue = intent.getStringExtra(FCMConstant.FCM_NOTIFICATION_REDIRECTION_KEY) ?: ""
+
+            Log.e("HomeActivity", "Redirection Source: $redirectionSource")
+        }
+
+        Log.e("HomeActivity", "Redirection Value: $redirectionValue")
+
         enableEdgeToEdge()
         setContent {
 
@@ -70,7 +81,8 @@ class HomeActivity : ComponentActivity() {
                     NavGraph(
                         navController = navController,
                         modifier = Modifier,
-                        activityViewModel = homeActivityViewModel
+                        activityViewModel = homeActivityViewModel,
+                        redirectionValue = redirectionValue
                     )
             }
         }
