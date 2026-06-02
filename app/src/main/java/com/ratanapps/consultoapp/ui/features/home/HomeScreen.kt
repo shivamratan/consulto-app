@@ -39,10 +39,15 @@ import com.ratanapps.consultoapp.ui.features.notification.NotificationScreen
 import com.ratanapps.consultoapp.ui.features.notification.viewmodel.NotificationViewModel
 import com.ratanapps.consultoapp.ui.features.profile.ProfileScreen
 import com.ratanapps.consultoapp.utils.AppUtils
+import com.ratanapps.consultoapp.utils.FCMConstant.FCM_REDIRECT_BOOKING_LIST
+import com.ratanapps.consultoapp.utils.FCMConstant.FCM_REDIRECT_CHAT
+import com.ratanapps.consultoapp.utils.FCMConstant.FCM_REDIRECT_HOME
+import com.ratanapps.consultoapp.utils.FCMConstant.FCM_REDIRECT_NOTIFICATION
+import com.ratanapps.consultoapp.utils.FCMConstant.FCM_REDIRECT_PROFILE
 import kotlinx.coroutines.launch
 
 @Composable
-fun HomeScreen(modifier: Modifier = Modifier, activityViewModel: HomeViewModel, onLogoutClicked: ()->Unit = {}) {
+fun HomeScreen(modifier: Modifier = Modifier, activityViewModel: HomeViewModel, redirectionValue: String?, onLogoutClicked: ()->Unit = {}) {
 
     val bottomBarNavController: NavHostController = rememberNavController()
     val drawerState = rememberDrawerState(DrawerValue.Closed)
@@ -52,6 +57,18 @@ fun HomeScreen(modifier: Modifier = Modifier, activityViewModel: HomeViewModel, 
     val navBackStackEntry by bottomBarNavController.currentBackStackEntryAsState()
 
     val currentRoute = navBackStackEntry?.destination?.route
+    var startDestination = HomeRoute.DASHBOARD
+
+    if (redirectionValue != null) {
+        startDestination = when(redirectionValue) {
+            FCM_REDIRECT_HOME -> HomeRoute.DASHBOARD
+            FCM_REDIRECT_BOOKING_LIST -> HomeRoute.BOOKING
+            FCM_REDIRECT_CHAT -> HomeRoute.CHAT
+            FCM_REDIRECT_PROFILE -> HomeRoute.PROFILE
+            FCM_REDIRECT_NOTIFICATION -> HomeRoute.NOTIFICATION_LIST
+            else -> HomeRoute.DASHBOARD
+        }
+    }
 
     ModalNavigationDrawer(modifier = modifier,
         drawerState = drawerState,
@@ -91,7 +108,7 @@ fun HomeScreen(modifier: Modifier = Modifier, activityViewModel: HomeViewModel, 
 
                 NavHost(
                     navController = bottomBarNavController,
-                    startDestination = "dashboard",
+                    startDestination = startDestination,
                     modifier = Modifier.padding(
                         top = paddingValues.calculateTopPadding(),
                         bottom = 0.dp,
